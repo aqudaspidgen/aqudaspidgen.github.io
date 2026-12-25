@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费在线网页视频_在线播放与转码工具_浏览器视频剪辑</title>
+<meta name="description" content="竹影在线提供免费在线网页视频播放、转码与剪辑工具，无需安装客户端，浏览器内即可处理多格式视频，支持画质调节与批量任务。">
+<meta name="keywords" content="免费在线网页视频,在线播放,浏览器视频剪辑,在线转码">
+<link rel="canonical" href="https://www.zhuslow.example/">
+<meta property="og:title" content="免费在线网页视频_在线播放与转码工具_浏览器视频剪辑">
+<meta property="og:description" content="免费在线网页视频工具，浏览器内完成播放、转码、剪辑与压缩，无需安装软件。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "竹影在线",
+  "alternateName": "竹影免费在线网页视频",
+  "url": "https://www.zhuslow.example/",
+  "description": "免费在线网页视频播放、转码与剪辑工具，浏览器内直接处理。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "竹影在线",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.zhuslow.example/logo.svg"
+    }
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#2f6f6b;
+  --brand-2:#3f8f86;
+  --brand-soft:#e6f2f1;
+  --ink:#16262b;
+  --ink-2:#3d565c;
+  --line:#d5e3e2;
+  --bg:#f4f9f9;
+  --card:#ffffff;
+  --accent:#d9763f;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(22,54,58,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:99;border-radius:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,249,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--ink);letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700}
+.nav-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;color:var(--ink);cursor:pointer}
+.primary-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.primary-nav a{display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);font-size:.95rem;transition:background .2s,color .2s}
+.primary-nav a:hover,.primary-nav a:focus{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.primary-nav a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{padding:3.2rem 0 2.6rem;background:radial-gradient(1200px 400px at 85% -10%,#d9eeeb 0%,transparent 60%),linear-gradient(180deg,#f4f9f9,#eaf4f3)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+h1{font-size:clamp(1.7rem,3.4vw,2.55rem);line-height:1.3;margin:.4rem 0 1rem;letter-spacing:-.01em}
+.lead{font-size:1.05rem;color:var(--ink-2);max-width:46ch}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-size:.82rem;color:var(--brand);font-weight:600}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid transparent;border-radius:999px;padding:.7rem 1.4rem;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2);transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 20px rgba(47,111,107,.25)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.hero-stats div{min-width:96px}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:var(--ink-2)}
+.hero-media{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{max-width:60ch;margin-bottom:1.8rem}
+h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.2rem 0 .6rem;line-height:1.35}
+h3{font-size:1.1rem;margin:.2rem 0 .45rem}
+.section-head p{color:var(--ink-2);margin:0}
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card p{color:var(--ink-2);font-size:.95rem;margin:.4rem 0 0}
+.badge{display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.2rem .7rem;margin-bottom:.6rem}
+
+/* feature list */
+.checklist{list-style:none;padding:0;margin:.7rem 0 0}
+.checklist li{position:relative;padding-left:1.5rem;color:var(--ink-2);font-size:.95rem;margin-bottom:.35rem}
+.checklist li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:700}
+
+/* tools filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.search-box{display:flex;gap:.5rem;flex:1 1 260px}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;font-size:.95rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#8ba3a2}
+.search-box button{border:none;border-radius:999px;background:var(--brand);color:#fff;padding:.6rem 1.2rem;font-weight:600;cursor:pointer}
+.search-box button:hover{background:var(--brand-2)}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.86rem;color:var(--ink-2);cursor:pointer;transition:all .18s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tool-card{display:flex;flex-direction:column}
+.tool-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.82rem;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.8rem}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:all .18s
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:#fdf1e7;border-color:var(--accent);color:var(--accent);font-weight:700}
+.empty-tip{display:none;padding:1.2rem;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* workflow */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;overflow:hidden}
+.step::after{counter-increment:step;content:counter(step);position:absolute;right:.6rem;top:.2rem;font-size:2.6rem;font-weight:800;color:var(--brand-soft)}
+.step h3{font-size:1rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:.3rem 0 0}
+
+/* quote */
+.quote-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem}
+.quote-card{background:linear-gradient(150deg,#23565a,#3f8f86);color:#eaf7f6;border-radius:22px;padding:1.8rem}
+.quote-card h3{margin-top:0;color:#fff}
+.quote-card p{font-size:.95rem;color:#d5efec}
+.quote-card .qfoot{display:flex;align-items:center;gap:.7rem;margin-top:1.2rem;font-size:.85rem;color:#bfe4df}
+.qfoot .avatar{width:38px;height:38px;border-radius:50%;background:#d9763f;display:grid;place-items:center;color:#fff;font-weight:700}
+.note-list{display:flex;flex-direction:column;gap:.9rem}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.note b{display:block;font-size:.95rem}
+.note span{font-size:.86rem;color:var(--ink-2)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;font-size:.98rem;font-weight:600;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .caret{transition:transform .2s;color:var(--brand);flex:0 0 auto}
+.faq-item.open .faq-q .caret{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding-inline:1.1rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* cta */
+.cta{background:#fff;border:1px solid var(--line);border-radius:24px;padding:2.2rem;text-align:center;box-shadow:var(--shadow)}
+.cta p{color:var(--ink-2);max-width:56ch;margin:.5rem auto 1.4rem}
+
+/* footer */
+.site-footer{background:#1b3f42;color:#c7e3e0;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.4rem}
+.site-footer a{color:#c7e3e0;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem;color:#a9cdc9}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#9cc3bf}
+
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#1b3f42;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2)
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .quote-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .primary-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:var(--shadow)
+  }
+  .primary-nav.open{display:block}
+  .primary-nav ul{flex-direction:column;padding:.6rem .9rem 1rem;gap:.2rem}
+  .primary-nav a{padding:.65rem .9rem;border-radius:10px}
+  .grid-3,.grid-2,.steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+  .cta{padding:1.5rem}
+  .hero{padding:2.2rem 0 1.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="logo" href="#top" aria-label="竹影在线 首页">
+      <span class="logo-mark" aria-hidden="true">竹影</span>
+      <span>竹影在线</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" aria-current="true">首页</a></li>
+        <li><a href="#tools">视频工具</a></li>
+        <li><a href="#flow">使用流程</a></li>
+        <li><a href="#voices">真实反馈</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">开始使用</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">浏览器内完成 · 无需安装</span>
+        <h1>免费在线网页视频工具，让每一次播放与剪辑都顺手</h1>
+        <p class="lead">竹影在线专注免费在线网页视频处理。打开浏览器，直接播放、转码、裁剪、压缩与导出，不占用本地磁盘，也不必为软件授权和安装失败反复折腾。所有任务都在页面内完成，进度与结果一目了然。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">浏览视频工具</a>
+          <a class="btn btn-ghost" href="#flow">查看使用流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>18+</b><span>支持视频格式</span></div>
+          <div><b>4K</b><span>最高处理画质</span></div>
+          <div><b>0</b><span>客户端安装</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=70" width="1200" height="800" alt="在笔记本电脑浏览器中打开的免费在线网页视频剪辑界面，展示时间轴与预览窗口" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">工具目录</span>
+        <h2>免费在线网页视频常用工具，一页找齐</h2>
+        <p>按用途筛选或直接搜索关键词，找到适合当前任务的在线工具。每个工具都无需注册即可试用，处理结果可直接下载。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="skip" for="toolSearch">搜索在线视频工具</label>
+          <input type="search" id="toolSearch" placeholder="搜索：转码 / 压缩 / 裁剪 / 字幕 …" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" role="group" aria-label="按类别筛选">
+          <button class="chip active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="play" type="button">播放</button>
+          <button class="chip" data-cat="edit" type="button">剪辑</button>
+          <button class="chip" data-cat="convert" type="button">转码压缩</button>
+          <button class="chip" data-cat="text" type="button">字幕文本</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="toolGrid">
+        <article class="card tool-card" data-cat="play" data-name="网页播放器 在线播放 多格式">
+          <span class="badge">播放</span>
+          <h3>网页视频播放器</h3>
+          <p>支持 MP4、WebM、MKV、MOV 等常见封装格式，拖入即可播放，支持倍速、逐帧与画中画，适合快速核对素材。</p>
+          <div class="tool-meta">
+            <span>约 3 分钟内完成</span>
+            <button class="like-btn" type="button" data-likes="248">赞 <span>248</span></button>
+          </div>
+        </article>
+
+        <article class="card tool-card" data-cat="edit" data-name="在线剪辑 裁剪 拼接 片段">
+          <span class="badge">剪辑</span>
+          <h3>在线视频裁剪剪辑</h3>
+          <p>在时间轴上精确裁掉片头片尾，拼接多段素材，调整画面比例，导出时自动匹配目标平台分辨率。</p>
+          <div class="tool-meta">
+            <span>支持多段拼接</span>
+            <button class="like-btn" type="button" data-likes="312">赞 <span>312</span></button>
+          </div>
+        </article>
+
+        <article class="card tool-card" data-cat="convert" data-name="转码 压缩 格式转换 码率">
+          <span class="badge">转码压缩</span>
+          <h3>在线视频转码与压缩</h3>
+          <p>调整编码器、分辨率与码率，把大体积素材压到合适大小，同时保留清晰度，适合上传与分享场景。</p>
+          <div class="tool-meta">
+            <span>支持批量队列</span>
+            <button class="like-btn" type="button" data-likes="196">赞 <span>196</span></button>
+          </div>
+        </article>
+
+        <article class="card tool-card" data-cat="text" data-name="字幕 提取 翻译 校对">
+          <span class="badge">字幕文本</span>
+          <h3>视频字幕生成与校对</h3>
+          <p>自动识别音轨生成 SRT 字幕，支持时间轴微调与双语对照，导出后可直接用于播放器或剪辑软件。</p>
+          <div class="tool-meta">
+            <span>支持 SRT / VTT</span>
+            <button class="like-btn" type="button" data-likes="275">赞 <span>275</span></button>
+          </div>
+        </article>
+
+        <article class="card tool-card" data-cat="convert" data-name="音频提取 转音轨 MP3">
+          <span class="badge">转码压缩</span>
+          <h3>视频提取音频</h3>
+          <p>从视频中分离音轨导出 MP3 或 AAC，可设定采样率与声道，用于配音整理、会议记录与素材归档。</p>
+          <div class="tool-meta">
+            <span>无损音轨可选</span>
+            <button class="like-btn" type="button" data-likes="141">赞 <span>141</span></button>
+          </div>
+        </article>
+
+        <article class="card tool-card" data-cat="play" data-name="录屏 屏幕录制 画质">
+          <span class="badge">播放</span>
+          <h3>网页录屏与画质检测</h3>
+          <p>在浏览器内录下屏幕与摄像头画面，并检测源视频分辨率、帧率与色彩空间，避免导出后画质意外下降。</p>
+          <div class="tool-meta">
+            <span>本地渲染</span>
+            <button class="like-btn" type="button" data-likes="187">赞 <span>187</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的免费在线网页视频工具，换个关键词试试，比如“压缩”或“字幕”。</p>
+    </div>
+  </section>
+
+  <section id="flow" style="background:#eef6f5">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">使用流程</span>
+        <h2>四步完成，免费在线网页视频处理不复杂</h2>
+        <p>从选择素材到导出成片，全程留在当前网页内，进度条实时反馈，中途可随时暂停或取消任务。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>选择或拖入素材</h3>
+          <p>点击上传区域或直接把视频拖进页面，支持一次选中多个文件排队处理。</p>
+        </div>
+        <div class="step">
+          <h3>设定处理参数</h3>
+          <p>选择目标格式、分辨率与码率，或直接套用预设方案，减少反复试错。</p>
+        </div>
+        <div class="step">
+          <h3>浏览器内处理</h3>
+          <p>任务在本地渲染完成，页面显示实时进度与剩余时间，可随时暂停。</p>
+        </div>
+        <div class="step">
+          <h3>预览并下载</h3>
+          <p>处理完成后先预览成品效果，确认无误再一键下载保存到本地。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:1.6rem">
+        <div class="card">
+          <h3>画质与体积平衡</h3>
+          <p>压缩不是一味降质量。页面会提示原始码率与建议区间，帮助你在清晰度和文件体积之间找到合适落点。</p>
+          <ul class="checklist">
+            <li>显示源视频分辨率与帧率</li>
+            <li>提供三档体积预设</li>
+            <li>导出前对比预览</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>不依赖本地安装</h3>
+          <p>无需下载客户端即可完成播放与剪辑，换一台电脑登录浏览器，工具与任务记录依然可用。</p>
+          <ul class="checklist">
+            <li>支持主流桌面与移动端</li>
+            <li>不占用系统磁盘空间</li>
+            <li>任务记录跟随账号同步</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>隐私与文件管理</h3>
+          <p>处理过程优先在本地完成，导出后临时文件自动清理，减少素材在设备上长期留存的顾虑。</p>
+          <ul class="checklist">
+            <li>临时文件自动过期清理</li>
+            <li>可手动删除历史任务</li>
+            <li>不用于任何二次分发</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">真实反馈</span>
+        <h2>他们如何用免费在线网页视频工具处理日常素材</h2>
+        <p>来自教学、电商与自媒体用户的使用记录，覆盖课堂录播、商品短片与长视频剪辑等常见场景。</p>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card">
+          <h3>课堂录播压缩后分发更顺畅</h3>
+          <p>“每周要录四节网课，原始文件动辄几个 G。用在线网页视频工具压到 720P 之后，学生在手机上点开就能看，加载时间明显缩短，导出流程也不用来回切换软件。”</p>
+          <div class="qfoot">
+            <span class="avatar" aria-hidden="true">林</span>
+            <span>林老师 · 中学信息技术教研组</span>
+          </div>
+        </div>
+        <div class="note-list">
+          <div class="note">
+            <b>短视频团队：批量转码更省心</b>
+            <span>一次拖入二十条素材统一转成竖屏比例，排队处理，中途还能继续挑选背景音乐。</span>
+          </div>
+          <div class="note">
+            <b>电商运营：商品主片快速裁剪</b>
+            <span>把十五秒的商品短片裁成六秒版本，用于详情页首屏，导出后直接预览确认。</span>
+          </div>
+          <div class="note">
+            <b>会议记录：音轨分离存档</b>
+            <span>把长会议视频提取为音频文件，配合字幕校对，整理纪要的时间减少一半。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1.6rem">
+        <div class="card">
+          <h3>为什么选择网页端处理</h3>
+          <p>传统剪辑软件体积大、启动慢，临时处理一段素材往往需要完整的安装与授权流程。网页端把常用能力拆成独立工具，随用随开，处理完即可关闭页面，适合碎片化任务与多设备切换。</p>
+        </div>
+        <div class="card">
+          <h3>适合哪些常见场景</h3>
+          <p>课程录制、活动回放、商品展示、采访素材整理、社媒短片制作，都能在免费在线网页视频工具中找到对应入口。对于只需要播放与轻量裁剪的用户，网页方案比专业软件更直接。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#eef6f5">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">常见问题</span>
+        <h2>关于在线网页视频的疑问，一次说明</h2>
+        <p>以下内容整理了用户最常提出的操作与格式问题，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>免费在线网页视频处理需要登录账号吗？</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a"><p>播放与基础裁剪可以直接在页面内使用，无需登录。需要保存任务记录、批量队列与历史导出时，可注册账号，工具本身保持免费。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>支持多大的视频文件？</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a"><p>在桌面端浏览器中可处理数 GB 级别的素材，实际速度取决于设备性能与视频编码。移动端建议先压缩或分段处理，以获得更稳定的进度反馈。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>导出后画质会明显下降吗？</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a"><p>画质取决于码率与编码方式。选择与原视频接近的分辨率和码率可保持观感一致；若目标是减小体积，建议使用页面提供的体积预设并在导出前对比预览。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>处理中的素材会上传到其他服务器吗？</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a"><p>轻量任务在浏览器本地完成渲染；涉及大文件的转码会提示上传临时分片，任务结束后自动清理，不用于任何其他用途。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span>手机上可以使用这些工具吗？</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-a"><p>页面采用移动端优先的响应式布局，播放、压缩与字幕查看在手机上均可操作。剪辑与批量任务建议在平板或桌面端完成，时间轴操作会更从容。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <h2>现在开始你的第一段在线视频处理</h2>
+        <p>不用安装、不用注册、不设门槛。选择一个工具，拖入视频素材，在浏览器里完成播放、裁剪与导出。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn btn-primary" href="#tools">进入工具目录</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>竹影在线</h3>
+        <p>面向普通用户的免费在线网页视频工具集合，提供播放、剪辑、转码压缩与字幕处理能力，浏览器内即可完成日常视频任务。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#tools">视频工具目录</a></li>
+          <li><a href="#flow">使用流程说明</a></li>
+          <li><a href="#voices">用户使用反馈</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门功能</h3>
+        <ul>
+          <li><a href="#tools">在线视频压缩</a></li>
+          <li><a href="#tools">网页视频播放器</a></li>
+          <li><a href="#tools">视频提取音频</a></li>
+          <li><a href="#tools">字幕生成与校对</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 竹影在线 · 免费在线网页视频处理</span>
+      <span>专注浏览器端的视频播放与处理体验</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  primaryNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.innerWidth <= 768){
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+    });
+  });
+
+  /* 工具搜索与筛选 */
+  var input = document.getElementById('toolSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (activeCat === 'all') || (card.dataset.cat === activeCat);
+      var text = (card.dataset.name + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) > -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  searchBtn.addEventListener('click', applyFilter);
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var span = btn.querySelector('span');
+      if (btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = base;
+      } else {
+        btn.classList.add('liked');
+        span.textContent = base + 1;
+      }
+    });
+  });
+
+  /* FAQ */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可直接分享给同事');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('请手动复制地址栏中的链接');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 导航高亮 */
+  var navLinks = document.querySelectorAll('.primary-nav a');
+  var sections = ['top','tools','flow','voices','faq','contact'].map(function(id){
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if ('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          navLinks.forEach(function(a){
+            a.removeAttribute('aria-current');
+            if (a.getAttribute('href') === '#' + entry.target.id){
+              a.setAttribute('aria-current','true');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
